@@ -26,6 +26,7 @@ Examples of these input files for the galaxy NGC 0628 are provided in the `examp
 
 ### Map class and methods
 1. `Map` loads in a FITS file and extracts the data, header, and units for performing operations such as reprojection and calculating various astrophysical quantities. The input does not have to be a proper FITS file; a Map can be created from an output of a method of the Map class (2D array or reshaped `astropy.table.Column`).
-2. 
+2. `add_col` appends a column to a preexisting `astropy.table.Table.` User can specify the input data, name, and desired length if the data is a scalar. This function is used to construct the final tables of (1) total molecular mass and (2) total molecular mass within a given region.
+3. `calc_upsilon` calculates the mass to light ratio (Upsilon) based on the 
 
 ## More on `examples_co_to_h2.py`
