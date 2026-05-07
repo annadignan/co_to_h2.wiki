@@ -15,4 +15,17 @@ Examples of these input files for the galaxy NGC 0628 are provided in the `examp
 
 # `co_to_h2.py` and `examples_co_to_h2.ipynb`
 
-This file is where the main code lives. It is divided into import statements, helper functions, and the Map class. The methods of the Map class perform the majority of the calculations on the input files. These functions and methods are executed in `examples_co_to_h2.ipynb` for both one galaxy and aperture at a time, as well as for multiple galaxies and apertures. Note that because of file size limits, this latter example is merely illustrative and not interactive, i.e., the user must download the notebook and required input files via the links mentioned above (and modify the paths in `examples_co_to_h2.ipynb`) to run these cells.
+`co_to_h2.py` is where the main code lives. It is divided into import statements, helper functions, and the Map class. The methods of the Map class perform the majority of the calculations on the input files. These functions and methods are executed in `examples_co_to_h2.ipynb` for both one galaxy and aperture at a time, as well as for multiple galaxies and apertures. Note that because of file size limits, this latter example is merely illustrative and not interactive, i.e., the user must download the notebook and required input files via the links mentioned above (and modify the paths in `examples_co_to_h2.ipynb`) to run these cells.
+
+## More on `co_to_h2.py`
+
+### Helper functions
+1. `plotmap` plots a chosen image with custom settings such as colormap, title, and whether to save the resulting image. This is particularly useful for visually inspecting outputs from the Map class.
+2. `photometry` performs aperture photometry on a given image (ideally, the total molecular mass map). The results are returned as an `astropy.table.Table,` which can later be saved as a .csv file (as shown in `examples_co_to_h2.ipynb`). One or multiple images and/or apertures can be used. 
+3. `calc_m_mol` derives a molecular mass map for the given required inputs and three methods using the methods of the Map class described below. 
+
+### Map class and methods
+1. `Map` loads in a FITS file and extracts the data, header, and units for performing operations such as reprojection and calculating various astrophysical quantities. The input does not have to be a proper FITS file; a Map can be created from an output of a method of the Map class (2D array or reshaped `astropy.table.Column`).
+2. 
+
+## More on `examples_co_to_h2.py`
