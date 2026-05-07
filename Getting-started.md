@@ -1,3 +1,4 @@
+# Required inputs
 The required input files are:
 1. Moment 0 map of a CO transition (FITS file)
 2. Table containing the following galaxy parameters (.csv format preferred): 
@@ -10,4 +11,8 @@ The required input files are:
 3. WISE intensity maps at Bands 1, 3, and 4 (FITS files). There should be two WISE1 maps at 7.5 and 15" resolution. These are available as part of the z=0 Multiwavelength Galaxy Synthesis (z0MGS) project and can be downloaded through the NASA/IPAC Infrared Science Archive.
 4. Apertures (coordinates and radii) for calculating total molecular mass in a given region.
  
-Examples of these input files for the galaxy NGC 0628 are provided. The example parameter table can be downloaded at the [PHANGS website](https://sites.google.com/view/phangs/sample?authuser=0). Similarly, moment 0 maps from the PHANGS-ALMA program can be downloaded through [CANFAR](https://www.canfar.net/storage/list/phangs/RELEASES/PHANGS-ALMA/). The example moment 0 map file given here has been smoothed and regridded. Smoothing was done using the PHANGS-ALMA pipeline, available for installation [here](https://github.com/PhangsTeam/phangs_imaging_scripts). 
+Examples of these input files for the galaxy NGC 0628 are provided in the `example_inputs` folder. The example parameter table can be downloaded at the [PHANGS website](https://sites.google.com/view/phangs/sample?authuser=0). Similarly, moment 0 maps from the PHANGS-ALMA program can be downloaded through [CANFAR](https://www.canfar.net/storage/list/phangs/RELEASES/PHANGS-ALMA/). The example moment 0 map file given here has been smoothed and regridded. Smoothing was done using the PHANGS-ALMA pipeline, available for installation [here](https://github.com/PhangsTeam/phangs_imaging_scripts). 
+
+# `co_to_h2.py` and `examples_co_to_h2.ipynb`
+
+This file is where the main code lives. It is divided into import statements, helper functions, and the Map class. The methods of the Map class perform the majority of the calculations on the input files. These functions and methods are executed in `examples_co_to_h2.ipynb` for both one galaxy and aperture at a time, as well as for multiple galaxies and apertures. Note that because of file size limits, this latter example is merely illustrative and not interactive, i.e., the user must download the notebook and required input files via the links mentioned above (and modify the paths in `examples_co_to_h2.ipynb`) to run these cells.
