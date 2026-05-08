@@ -15,3 +15,18 @@ Below are the example conversion factor ("alpha CO") maps generated for NGC 0628
 ![w3w1 alpha co](https://github.com/annadignan/co_to_h2/blob/main/example_outputs/alpha_co_w3w1.png)
 ![w4w1 alpha co](https://github.com/annadignan/co_to_h2/blob/main/example_outputs/alpha_co_w4w1.png)
 ![og alpha co](https://github.com/annadignan/co_to_h2/blob/main/example_outputs/alpha_co_og.png)
+
+# Comparison to [Sandstrom (2013)](https://ui.adsabs.harvard.edu/abs/2013ApJ...777....5S/abstract)
+
+Below are comparisons between the mean conversion factor as reported in Table 4 of Sandstrom (2013) versus the mean conversion factors derived from `co_to_h2`. 
+
+| Galaxy  | Sandstrom mean_CO | GSWLC mean_CO | W3/W1 mean_CO | W4/W1 mean_CO |
+| ------- | ----------------- | ------------- | ------------- | ------------- |
+| ngc0628 | 3.90 | 7.75 | 7.71 | 7.69
+| ngc3351 | 2.70 | 6.91 | 6.72| 6.85
+| ngc3521 | 7.60 | 14.65 | 14.44 | 14.28
+| ngc3627 | 1.20 | nan | nan | nan
+| ngc4254 | 3.40 | 11.04 | 11.04 | 11.04
+| ngc4321 | 2.20 | 6.73 | 6.74 | nan
+| ngc4536 | 2.60 | nan | nan | nan
+| ngc4569 | 1.10 | nan | nan | nan
