@@ -22,11 +22,8 @@ Below are comparisons between the mean conversion factor as reported in Table 4 
 
 | Galaxy  | Sandstrom mean_CO | GSWLC mean_CO | W3/W1 mean_CO | W4/W1 mean_CO |
 | ------- | ----------------- | ------------- | ------------- | ------------- |
-| ngc0628 | 3.90 | 7.75 | 7.71 | 7.69
-| ngc3351 | 2.70 | 6.91 | 6.72| 6.85
-| ngc3521 | 7.60 | 14.65 | 14.44 | 14.28
-| ngc3627 | 1.20 | nan | nan | nan
-| ngc4254 | 3.40 | 11.04 | 11.04 | 11.04
-| ngc4321 | 2.20 | 6.73 | 6.74 | nan
-| ngc4536 | 2.60 | nan | nan | nan
-| ngc4569 | 1.10 | nan | nan | nan
+| ngc0628 | 3.90 | 7.47 | 7.43 | 7.43
+| ngc3351 | 2.70 | 10.19 | 9.81 | 9.97
+| ngc3521 | 7.60 | 18.99 | 18.54 | 18.21
+| ngc4254 | 3.40 | 15.68 | 15.15 | 14.99
+| ngc4321 | 2.20 | 8.01 | 7.95 | 10.27
