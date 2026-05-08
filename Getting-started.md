@@ -27,6 +27,25 @@ Examples of these input files for the galaxy NGC 0628 are provided in the `examp
 ### Map class and methods
 1. `Map` loads in a FITS file and extracts the data, header, and units for performing operations such as reprojection and calculating various astrophysical quantities. The input does not have to be a proper FITS file; a Map can be created from an output of a method of the Map class (2D array or reshaped `astropy.table.Column`).
 2. `add_col` appends a column to a preexisting `astropy.table.Table.` User can specify the input data, name, and desired length if the data is a scalar. This function is used to construct the final tables of (1) total molecular mass and (2) total molecular mass within a given region.
-3. `calc_upsilon` calculates the mass to light ratio (Upsilon) based on the 
+3. `calc_upsilon` calculates the mass to light ratio (Upsilon) using Equation 24 for three of the prescriptions listed in Table 6 of Leroy (2019): GSWLC specific star formation rate, WISE3-to-WISE1 color, and WISE4-to-WISE1 color. The quantity is calculated for each pixel of an input image and stored as an attribute of the Map class. 
+4. `calc_sig_star` calculates the stellar mass surface density using Equation 2 in Leroy (2021). The quantity is calculated for each pixel of an input image and stored as an attribute of the Map class. 
+5. `deproject` calculates a grid of deprojected radii and projected angles for each pixel of an input image, assuming a disk geometry. This code was written by Adam Leroy and can be found [here](https://github.com/akleroy/aklpyutils/utils_deproject.py). 
+6. `predict_logOH_SAMI19` predicts the gas phase abundance 12+log(O/H) from the global stellar mass of a galaxy according to the mass-metallicity relations reported in [Sanchez (2019)(https://academic.oup.com/mnras/article/484/3/3042/5280047). Note that this value is at the effective radius of the galaxy. This code was written by Jiayi Sun and can be found [here](https://github.com/astrojysun/COConversionFactor/CO_conversion_factor/metallicity.py).
+7. `extrapolate_logOH_radially` takes the gas phase abundance from `predict_logOH_SAMI19` and extends it to specified radii (assuming a fixed gradient) using the deprojected values from `deproject`. This code was written by Jiayi Sun and can be found [here](https://github.com/astrojysun/COConversionFactor/CO_conversion_factor/metallicity.py).
+8. `calc_metallicity` calculates the metallicity scaled to a solar value for each radius in a grid. The quantity is stored as an attribute of the Map class. 
+9. `calc_alpha_co` calculates the CO-to-H2 conversion factor per Table 1 of [Leroy and Schinnerer (2024)](https://arxiv.org/abs/2403.19843). This method relies on metallicity-dependent and "starburst emissivity" terms, which use the outputs from `calc_metallicity` and `calc_sig_star`, respectively. The quantity is calculated per pixel and stored as an attribute of the Map class. 
+10. `make_alpha_co_map` saves the results of `calc_alpha_co` as a FITS file. 
+11. `m_mol` calculates the total molecular mass using Table 1 of Leroy and Schinnerer (2024)](https://arxiv.org/abs/2403.19843). The quantity is calculated per pixel and stored as an attribute of the Map class. 
 
-## More on `examples_co_to_h2.py`
+## More on `examples_co_to_h2.ipynb`
+This tutorial-style notebook is organized as follows:
+1. Import required packages, including `co_to_h2.py`.
+2. Read in the example parameter table from PHANGS. Users have the option to filter by specific targets of their choice. 
+3. For NGC 0628, save the required input parameters from the table as variables to pass in as arguments later.
+4. For NGC 0628, read in the CO moment 0 and WISE maps, which should be available as files under `example_inputs`.
+5. For one galaxy and one or more user-specified apertures, create the total molecular mass maps (saved as a table) for each of the three mass to light ratio methods, perform photometry on the maps, and return the results as a table.  
+6. Example for extending the code to multiple galaxies and apertures. Note that this requires a .csv file of the region information.
+7. Test whether `calc_alpha_co` returns a constant conversion factor given a constant metallicity and stellar mass surface density (it does!).
+8. Compare the three generated stellar mass maps for NGC 0628 to the stellar mass map created from Spitzer/IRAC 3.6 micron images using a constant mass to light ratio of 0.6 solar masses per solar luminosity. Note that this Spitzer stellar mass map is only available through access to the PHANGS Google Drive.
+9. Compare the three generated conversion factor maps for NGC 0628 to the conversion factor map created by Jiayi Sun using the methods described here.
+10. Compare to the mean conversion factor values as reported by [Sandstrom (2013)](https://iopscience.iop.org/article/10.1088/0004-637X/777/1/5). Note that this requires having run the code on multiple galaxies.
