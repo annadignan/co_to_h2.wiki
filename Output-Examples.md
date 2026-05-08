@@ -18,7 +18,7 @@ Below are the example conversion factor ("alpha CO") maps generated for NGC 0628
 
 # Comparison to [Sandstrom (2013)](https://ui.adsabs.harvard.edu/abs/2013ApJ...777....5S/abstract)
 
-Below are comparisons between the mean conversion factor as reported in Table 4 of Sandstrom (2013) versus the mean conversion factors derived from `co_to_h2`. 
+Below are comparisons between the mean conversion factor as reported in Table 4 of Sandstrom (2013) versus the mean conversion factors derived from `co_to_h2`. Note that the angular resolution of the PHANGS CO maps is ten times smaller than the HERACLES CO maps used by Sandstrom (2013).
 
 | Galaxy  | Sandstrom mean_CO | GSWLC mean_CO | W3/W1 mean_CO | W4/W1 mean_CO |
 | ------- | ----------------- | ------------- | ------------- | ------------- |
